@@ -12,10 +12,19 @@ No dependencies beyond the Python standard library.
 
 ## How it works
 
-```
-records ──► normalise ──► block ──► score pairs ──► match / review / non-match
-                                                         │
-                          golden record ◄── survivorship ◄── cluster (union-find)
+```mermaid
+flowchart LR
+    R[("Customer records")] --> N["Normalise<br/>accents, nicknames,<br/>St to street, phone digits"]
+    N --> B["Block<br/>shared name, email<br/>or phone key"]
+    B --> S["Score pairs<br/>name, email, phone, address"]
+    S --> D{"Score"}
+    D -- ">= match" --> M["Match"]
+    D -- "between" --> V["Review<br/>human or Judge hook"]
+    D -- "< review" --> X["Non-match"]
+    M --> C["Cluster<br/>union-find"]
+    V -. "if approved" .-> C
+    C --> G["Survivorship<br/>one golden record per cluster"]
+    G --> E[("Evaluation<br/>precision, recall, CI gate")]
 ```
 
 | Stage | What it does |
