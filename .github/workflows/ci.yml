@@ -15,6 +15,7 @@ jobs:
       - run: pytest -q
       - name: Evaluation gate (fails if quality regresses)
         run: |
+          export PYTHONPATH=src
           python -m goldenmatch generate
-          PYTHONPATH=src python -m goldenmatch evaluate
-          PYTHONPATH=src python -m goldenmatch gate
+          python -m goldenmatch evaluate
+          python -m goldenmatch gate
